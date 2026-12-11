@@ -19,3 +19,23 @@ Yt = Y_tensor.repeat(1000, 1)
 # Batch-lərə bölmək üçün DataLoader (batch_size=32)
 dataset = TensorDataset(Xt, Yt)
 train_loader = DataLoader(dataset, batch_size=32, shuffle=True)
+class CoffeeRoastingNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.layer1 = nn.Linear(2, 3)
+        self.sigmoid1 = nn.Sigmoid()
+        self.layer2 = nn.Linear(3, 1)
+        self.sigmoid2 = nn.Sigmoid()
+
+    def forward(self, x):
+        a1 = self.sigmoid1(self.layer1(x))
+        a2 = self.sigmoid2(self.layer2(a1))
+        return a2
+
+torch.manual_seed(1234)
+model = CoffeeRoastingNet()
+
+# Parametrlərin sayını yoxlayaq (Cəmi 13 parametr)
+total_params = sum(p.numel() for p in model.parameters())
+print(f"Ümumi parametrlər: {total_params}")
+
