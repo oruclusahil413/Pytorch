@@ -58,3 +58,34 @@ for epoch in range(epochs):
 
     print(f"Epoch {epoch + 1}/{epochs} - Loss: {epoch_loss / len(train_loader):.4f}")
 
+W1 = torch.tensor([[-8.94,  0.29, 12.89],
+                   [-0.17, -7.34, 10.79]], dtype=torch.float32)
+b1 = torch.tensor([-9.87, -9.28, 1.01], dtype=torch.float32)
+
+W2 = torch.tensor([[-31.38],
+                   [-27.86],
+                   [-32.79]], dtype=torch.float32)
+b2 = torch.tensor([15.54], dtype=torch.float32)
+
+with torch.no_grad():
+    model.layer1.weight.copy_(W1.T)
+    model.layer1.bias.copy_(b1)
+    model.layer2.weight.copy_(W2.T)
+    model.layer2.bias.copy_(b2)
+
+# Yeni test datası üzərində proqnoz
+X_test = torch.tensor([
+    [200.0, 13.9],   # Yaxşı qovrulma nümunəsi
+    [200.0, 17.0]    # Pis qovrulma nümunəsi
+])
+
+# Eyni mean və std ilə normallaşdırırıq!
+X_test_norm = (X_test - mean) / std
+
+model.eval()
+with torch.no_grad():
+    probs = model(X_test_norm)
+    decisions = (probs >= 0.5).int()
+
+print("Ehtimallar:\n", probs)
+print("Qərarlar:\n", decisions)
