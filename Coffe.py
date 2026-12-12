@@ -39,3 +39,22 @@ model = CoffeeRoastingNet()
 total_params = sum(p.numel() for p in model.parameters())
 print(f"Ümumi parametrlər: {total_params}")
 
+criterion = nn.BCELoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+
+epochs = 10
+for epoch in range(epochs):
+    model.train()
+    epoch_loss = 0.0
+
+    for batch_x, batch_y in train_loader:
+        optimizer.zero_grad()  # 1. Qradiyentləri sıfırla
+        predictions = model(batch_x)  # 2. İrəli yayılım (Forward pass)
+        loss = criterion(predictions, batch_y)  # 3. Xətanı hesabla
+        loss.backward()  # 4. Geri yayılım (Backpropagation)
+        optimizer.step()  # 5. Parametrləri yenilə
+
+        epoch_loss += loss.item()
+
+    print(f"Epoch {epoch + 1}/{epochs} - Loss: {epoch_loss / len(train_loader):.4f}")
+
