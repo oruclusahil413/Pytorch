@@ -1,6 +1,7 @@
-import numpy as np
 import torch
 import torch.nn as nn
 
-criterion = nn.BCELoss()
-optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+device = torch.device ("cuda" if torch.cuda.is_available() else "cpu")
+
+torch.manual_seed(143)
+
