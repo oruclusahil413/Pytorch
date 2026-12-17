@@ -4,8 +4,9 @@ import torch
 
 Dataframe=pd.read_csv("coffee_roasting_data.csv")
 
-X=Dataframe[["temperature_c","duration_min"]].to_numpy
-X=torch.tensor(X,dtype=torch.float32)
+X_i=Dataframe[["temperature_c","duration_min"]].to_numpy()
+X=torch.tensor(X_i,dtype=torch.float32)
 
-Y=Dataframe[["label"]].to_numpy
-Y=torch.tensor(Y,dtype=torch.float32)
+Y_i=Dataframe[["label"]].to_numpy()
+Y=torch.tensor(Y_i,dtype=torch.float32)
+

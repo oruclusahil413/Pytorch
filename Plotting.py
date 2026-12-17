@@ -5,4 +5,7 @@ def roasting(x,y):
 
     sns.scatterplot(x=x["temperature_c"],
                     y=y,
-                    hue=,)
+                    color="red",
+                    alpha=0.8,)
+
+    plt.show()
