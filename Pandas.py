@@ -10,12 +10,9 @@ X=torch.tensor(X_i,dtype=torch.float32)
 Y_i=Dataframe[["label"]].to_numpy()
 Y=torch.tensor(Y_i,dtype=torch.float32)
 
-"---------------------------------------"
-mean = X_train.mean(dim=0, keepdim=True)
-std = X_train.std(dim=0, correction=0, keepdim=True).clamp(min=1e-7)
+# Retrieve dimensions from A_prev's shape and dA's shape (≈2 lines)
+# m, n_H_prev, n_W_prev, n_C_prev = None
+# m, n_H, n_W, n_C = None
 
-X_train_n = (X_train - mean) / std
-X_val_n = (X_val - mean) / std
-
-train_loader = DataLoader(TensorDataset(X_train_n, Y_train), batch_size=32, shuffle=True)
-"-------------------------------------------------------------------------------------"
+# Initialize dA_prev with zeros (≈1 line)
+# dA_prev = None
